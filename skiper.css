@@ -391,6 +391,7 @@
    ======================================================== */
 
 .skiper-beam-wrapper {
+    display: none !important;
     position: absolute;
     inset: 0;
     border-radius: inherit;

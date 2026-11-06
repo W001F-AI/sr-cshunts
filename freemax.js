@@ -9,8 +9,8 @@ window.ORANGE_FREEMAX_DATA = {
   "globalPerks": [
     {
       "icon": "shopping-cart",
-      "label": "خصومات كازيون",
-      "detail": "خصومات لحد 100 جنيه على كل منتجات كازيون ماركت.",
+      "label": "فلوسك رجعالك (كازيون)",
+      "detail": "خصم حتى 100 جنيه على منتجات كازيون ماركت ابتداءً من فري ماكس 80 عبر تطبيق Max it أو طلب #02#.",
       "color": "#FF7900"
     },
     {
@@ -151,7 +151,7 @@ window.ORANGE_FREEMAX_DATA = {
     "tagline": "أكبر باقة أسبوعية",
     "channels": [
       "Siebel",
-      "My Orange",
+      "Max it",
       "OPay",
       "MagicPay",
       "الأمان ممكن",

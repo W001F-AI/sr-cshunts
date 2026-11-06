@@ -218,8 +218,14 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.style.overflow = '';
             document.body.style.position = '';
             document.body.style.width = '';
-        }, 650);
+        }, 550);
     };
+
+    // Auto-bypass splash if direct deep-link or coming from 3D Hero
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('skipSplash') || window.location.hash === '#app' || window.location.hash.startsWith('#homeNav')) {
+        hideSplash();
+    }
 
     if (splashScreen && startJourneyBtn) {
         // Lock background scroll while splash is showing
@@ -489,7 +495,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (globalSearchInput) globalSearchInput.blur();
         }
         // "/" shortcut to open search (skip if already typing in an input)
-        if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        const isSearchTrigger = (e.key === '/' || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')));
+        if (isSearchTrigger && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
             e.preventDefault();
             globalSearchModal.classList.add('active');
             if (globalSearchInput) setTimeout(() => globalSearchInput.focus(), 100);
@@ -535,8 +542,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const colors = {
                 'home': '#ff7900', 'sr': '#ff7900', 'hunts': '#1e293b', 
                 'emails': '#1e293b', 'premier': '#111111', 'go': '#ea580c', 
-                'freemax': '#6b21a8', 'docs': '#0f172a', 'tracker': '#0f172a',
-                'dsl': '#ff7900'
+                'freemax': '#6b21a8', 'docs': '#0f172a', 
+                'dsl': '#ff7900', 'capsule': '#10b981'
             };
             themeMeta.content = colors[targetTab] || '#ff7900';
         }
@@ -559,6 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Render content based on tab
         if (targetTab === 'dsl') window.initDslTab();
+        if (targetTab === 'capsule' && typeof window.initCapsuleTab === 'function') window.initCapsuleTab();
         if (targetTab === 'hunts') renderHunts(window.ORANGE_HUNTS_DATA || []);
         if (targetTab === 'emails') renderEmails(window.ORANGE_EMAILS_DATA || []);
         if (targetTab === 'premier') renderPlans(window.ORANGE_PLANS_DATA || []);
@@ -1682,7 +1690,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // HOME INTERNET (DSL) LOGIC & DATA
     // ============================================
     const dslPlans = [
-        { name: "Home DSL 150", speed: 30, quota: 50, price: 171, oldPlan: "باقة جديدة" },
+        { name: "Home DSL 150", speed: 30, quota: 100, price: 171, oldPlan: "100GB بدلاً من 50GB" },
         { name: "Home DSL 260", speed: 30, quota: 150, price: 296.4, oldPlan: "Home DSL 210" },
         { name: "Home DSL 330", speed: 30, quota: 200, price: 376.2, oldPlan: "Home DSL 290" },
         { name: "Home DSL 395", speed: 30, quota: 250, price: 450.3, oldPlan: "Home DSL 360" },
@@ -1771,6 +1779,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const routerCustBtns = document.querySelectorAll('.router-cust-btn');
         const vdslHighEndCashPrice = document.getElementById('vdslHighEndCashPrice');
         const vdslHighEndDiscountBadge = document.getElementById('vdslHighEndDiscountBadge');
+        const vdslHighEndOriginalPrice = document.getElementById('vdslHighEndOriginalPrice');
 
         if (routerCustBtns.length > 0) {
             routerCustBtns.forEach(btn => {
@@ -1783,11 +1792,40 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (vdslHighEndCashPrice && vdslHighEndDiscountBadge) {
                         if (customerType === 'new') {
                             vdslHighEndCashPrice.textContent = '855 ج';
-                            vdslHighEndDiscountBadge.textContent = 'خصم 50%';
+                            vdslHighEndDiscountBadge.textContent = 'خصم 50% للجدد';
+                            vdslHighEndDiscountBadge.className = 'r-discount-badge';
+                            if (vdslHighEndOriginalPrice) {
+                                vdslHighEndOriginalPrice.style.display = 'inline';
+                                vdslHighEndOriginalPrice.textContent = '1,710 ج';
+                            }
                         } else {
-                            vdslHighEndCashPrice.textContent = '1,285 ج';
-                            vdslHighEndDiscountBadge.textContent = 'خصم 25%';
+                            vdslHighEndCashPrice.textContent = '1,710 ج';
+                            vdslHighEndDiscountBadge.textContent = 'إلغاء خصم 25%';
+                            vdslHighEndDiscountBadge.className = 'r-discount-badge warning-badge';
+                            if (vdslHighEndOriginalPrice) {
+                                vdslHighEndOriginalPrice.style.display = 'none';
+                            }
                         }
+                    }
+                });
+            });
+        }
+
+        // 6. Event: Policy Tabs switcher
+        const policyTabBtns = document.querySelectorAll('#dslPolicyTabs .policy-tab-btn');
+        const policyPanels = document.querySelectorAll('.policy-panel');
+        if (policyTabBtns.length > 0) {
+            policyTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    window.triggerHaptic('light');
+                    const targetTab = btn.getAttribute('data-tab');
+                    policyTabBtns.forEach(b => b.classList.remove('active'));
+                    policyPanels.forEach(p => p.classList.remove('active'));
+                    btn.classList.add('active');
+                    const panel = document.getElementById(`policyPanel-${targetTab}`);
+                    if (panel) {
+                        panel.classList.add('active');
+                        window.safeRenderIcons();
                     }
                 });
             });
@@ -1830,7 +1868,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Display of old/cross plan info
             let oldPlanText = plan.oldPlan;
-            if (plan.oldPlan !== 'باقة جديدة') {
+            if (plan.name === 'Home DSL 150') {
+                oldPlanText = `<span class="badge-upgrade-highlight">⚡ ترقية السعة: 100GB بنفس السعر (171 ج)</span><br><span class="dsl-branch-note">التحويل أو الاشتراك من الفرع فقط</span>`;
+            } else if (plan.oldPlan !== 'باقة جديدة') {
                 oldPlanText = `سابقاً: <span>${plan.oldPlan}</span>`;
             }
 

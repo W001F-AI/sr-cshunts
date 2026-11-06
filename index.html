@@ -12,10 +12,13 @@
     <meta name="theme-color" content="#ff7900" id="themeColorMeta">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>ORANGE SR Encyclopedia | موسوعة أورانج الذكية</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="bento.css">
-    <link rel="stylesheet" href="assistant.css">
-    <link rel="stylesheet" href="skiper.css">
+    <link rel="stylesheet" href="style.css?v=21">
+    <link rel="stylesheet" href="bento.css?v=21">
+    <link rel="stylesheet" href="assistant.css?v=21">
+    <link rel="stylesheet" href="skiper.css?v=21">
+    <script src="three.min.js"></script>
+    <!-- UI/UX Pro Max Design System Layer -->
+    <link rel="stylesheet" href="ui-ux-pro-max.css?v=21">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -44,8 +47,8 @@
     <link rel="apple-touch-icon" href="asko-logo.png">
     
     <!-- SR Assistant Styles -->
-    <link rel="stylesheet" href="assistant.css">
-    <link rel="stylesheet" href="skiper.css">
+    <link rel="stylesheet" href="assistant.css?v=21">
+    <link rel="stylesheet" href="skiper.css?v=21">
 
 </head>
 
@@ -75,39 +78,48 @@
         </div>
     </div>
 
-    <!-- ===== SPLASH SCREEN ===== -->
-    <div id="splashScreen" class="splash-screen">
-        <!-- Background decorations (solid, no blur - iOS safe) -->
-        <div class="splash-bg">
-            <div class="splash-orb orb-1"></div>
-            <div class="splash-orb orb-2"></div>
-            <div class="splash-orb orb-3"></div>
+    <!-- ===== 3D PLANET HERO SPLASH SCREEN (MOBILE-FIRST ARCHITECTURE) ===== -->
+    <div id="splashScreen" class="splash-screen splash-hero-3d">
+        <!-- Giant Typographic Background -->
+        <div id="splashWord0" class="splash-word0">ORANGE</div>
+        <div id="splashEyebrow" class="splash-eyebrow">SR Encyclopedia & Support Portal</div>
+        <div id="splashFlare" class="splash-flare"></div>
+
+        <!-- 3D WebGL Canvas for Planet & Dust Particles -->
+        <canvas id="splashGl" class="splash-gl-canvas"></canvas>
+        <canvas id="splashDust" class="splash-dust-canvas"></canvas>
+
+        <!-- Pulsing Pin on Planet Target -->
+        <!-- Pulsing Interactive Sector Pins on Planet -->
+        <div id="splashPinsContainer" class="splash-pins-container">
+            <button type="button" class="splash-pin-item active" data-sector="sr" aria-label="Orange Core">
+                <i class="pin-beacon"></i>
+                <span class="pin-label">Orange Core · SR</span>
+            </button>
+            <button type="button" class="splash-pin-item" data-sector="premier" aria-label="Premier VIP">
+                <i class="pin-beacon"></i>
+                <span class="pin-label">Premier VIP 👑</span>
+            </button>
+            <button type="button" class="splash-pin-item" data-sector="dsl" aria-label="Home 5G & DSL">
+                <i class="pin-beacon"></i>
+                <span class="pin-label">Home 5G & DSL 🌐</span>
+            </button>
+            <button type="button" class="splash-pin-item" data-sector="hunts" aria-label="CS Hunts">
+                <i class="pin-beacon"></i>
+                <span class="pin-label">CS Hunts 📞</span>
+            </button>
         </div>
 
-        <div class="splash-content">
-            <!-- 3D WOW Logo Badge -->
-            <div class="splash-3d-wrapper" id="wow3DContainer">
-                <div class="splash-pulse-ring splash-pulse-3d"></div>
-                <div class="logo-3d-core" id="wow3DLogo">
-                    <div class="logo-layer-back"></div>
-                    <div class="logo-layer-glass"></div>
-                    <div class="logo-layer-front">
-                        <div class="orange-layer-text">ORANGE</div>
-                        <div class="orange-layer-tm">TM</div>
-                    </div>
-                    <div class="sr-floating-badge">SR</div>
-                </div>
-            </div>
-
+        <div class="splash-content splash-content-hero">
             <!-- Title -->
-            <h1 class="splash-title">
+            <h1 class="splash-title-hero">
                 موسوعة أورانج
                 <span class="splash-gradient-text">الذكية</span>
             </h1>
-            <p class="splash-subtitle">قاعدة البيانات الشاملة في جيبك 📱</p>
+            <p class="splash-subtitle-hero">قاعدة البيانات الشاملة في جيبك 📱</p>
 
             <!-- CTA Button -->
-            <button id="startJourneyBtn" class="splash-cta-btn">
+            <button id="startJourneyBtn" class="splash-cta-btn splash-cta-hero" aria-label="ابدأ الرحلة">
                 <span>ابدأ الرحلة</span>
                 <div class="cta-arrow">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -118,20 +130,19 @@
                 </div>
             </button>
 
-            <!-- Minimalist 3D Developer Signature -->
+            <!-- Luxury Cyber-Wolf Developer Signature -->
             <div class="dev-signature-minimal" id="devSignature">
-                <span class="sig-name-simple">Mohamed Issa <span class="sig-wolf">🐺</span></span>
+                <span class="sig-wolf-badge">🐺</span>
+                <span class="sig-name-lux">MOHAMED ISSA</span>
             </div>
 
-            <p class="splash-footer">ORANGE Egypt &nbsp;·&nbsp; Internal Use Only</p>
+            <p class="splash-footer" style="margin-top: 6px; font-size: 10px; opacity: 0.65;">ORANGE Egypt &nbsp;·&nbsp; Internal Use Only</p>
         </div>
     </div>
-    <!-- ===== END SPLASH SCREEN ===== -->
+    <!-- ===== END 3D PLANET HERO SPLASH SCREEN ===== -->
 
-    <div class="background-blobs">
-        <div class="blob orange"></div>
-        <div class="blob dark"></div>
-    </div>
+    <!-- Ambient Mars Planet Cosmic Dust Canvas (Ultra-lightweight 60fps) -->
+    <canvas id="bgDustCanvas" class="bg-dust-canvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
 
         <header class="skiper-centered-header">
         <div class="container header-container-centered">
@@ -140,6 +151,8 @@
                 <i data-lucide="sparkles"></i>
                 <span class="news-badge"></span>
             </button>
+
+
 
             <!-- Centered 3D Luxury Masterpiece Logo -->
             <div class="logo-hero-wrapper" id="center3dLogoWrapper" title="الرئيسية" onclick="window.activateTab ? window.activateTab('home') : (window.location.hash = 'home')">
@@ -218,8 +231,7 @@
 
         <!-- New Bento Box Dashboard -->
         <div id="homeNavDashboard" class="bento-nav-grid active">
-            <div class="bento-card bento-large skiper-beam" data-tab="sr">
-                <div class="skiper-beam-wrapper"><div class="skiper-beam-core"></div></div>
+            <div class="bento-card bento-large" data-tab="sr">
                 <div class="bento-visual"></div>
                 <div class="bento-content">
                     <h3>موسوعة الـ SR</h3>
@@ -272,18 +284,24 @@
                 <div class="bento-content"><h3>Docs Hub</h3></div>
             </div>
 
-            <div class="bento-card bento-small tracker-card-btn skiper-beam-subtle" data-tab="tracker">
-                <div class="skiper-beam-wrapper"><div class="skiper-beam-core"></div></div>
-                <div class="bento-visual"></div>
-                <i data-lucide="target"></i>
-                <div class="bento-content"><h3>المتتبع 🎯</h3></div>
-            </div>
+
 
             <div class="bento-card bento-medium" data-tab="dsl">
                 <div class="bento-visual"></div>
                 <i data-lucide="globe"></i>
                 <div class="bento-content">
                     <h3>Home Internet (DSL)</h3>
+                </div>
+            </div>
+
+            <!-- Capsule Card -->
+            <div class="bento-card bento-medium capsule-bento-card" data-tab="capsule">
+                <div class="bento-visual"></div>
+                <div class="bento-badge-pill capsule-badge">جديد 🛡️</div>
+                <i data-lucide="shield-check"></i>
+                <div class="bento-content">
+                    <h3>كابسولة الزيارات (Capsule)</h3>
+                    <p class="bento-sub-desc">تعليمات ومعايير زيارات CX & Quality</p>
                 </div>
             </div>
         </div>
@@ -303,6 +321,7 @@
                         <i data-lucide="search"></i>
                         <input type="text" id="searchInput" placeholder="ابحث برقم الـ SR أو كلمات مفتاحية..."
                             autocomplete="off">
+                        <div class="search-shortcut-hint">Ctrl K</div>
                         <div id="resultCount" class="result-count">0 عنصر</div>
                     </div>
                 </div>
@@ -1148,58 +1167,255 @@
                     </div>
 
                     <div class="routers-grid">
-                        <!-- Router 1: VDSL Standard -->
+                        <!-- Router 1: VDSL Standard (ZTE) -->
                         <div class="router-item-card">
-                            <div class="router-badge">الخيار الاقتصادي</div>
+                            <div class="router-badge new-price-badge">تعديل سعر مخفض ✨</div>
                             <div class="router-icon-wrap">
                                 <i data-lucide="router" class="r-icon"></i>
                             </div>
+                            <div class="router-model-tag">ZTE-VDSL ZX H168N</div>
                             <h3>راوتر VDSL (Standard)</h3>
-                            <p class="router-specs">يدعم سرعات حتى 100 ميجا / تغطية WiFi قياسية</p>
+                            <p class="router-specs">يدعم سرعات حتى 100 ميجا / تغطية WiFi قياسية مستقرة / خيار اقتصادي ومثالي</p>
                             
                             <div class="router-price-details">
                                 <div class="r-price-box cash">
                                     <span class="r-label">سعر الكاش (شامل الضريبة)</span>
                                     <div class="r-price-val">
-                                        <span class="original-price">920 ج</span>
-                                        <span class="current-price">460 ج</span>
+                                        <span class="original-price">456 ج</span>
+                                        <span class="current-price" id="vdslStandardCashPrice">399 ج</span>
                                     </div>
-                                    <span class="r-discount-badge">خصم 50%</span>
+                                    <span class="r-discount-badge green">350 ج قبل الضريبة</span>
                                 </div>
                                 <div class="r-price-box installment">
                                     <span class="r-label">نظام التقسيط</span>
                                     <div class="r-price-val">
-                                        <span class="current-price">57 ج <span>/ شهرياً</span></span>
+                                        <span class="current-price" id="vdslStandardInstallment">57 ج <span>/ شهرياً</span></span>
                                     </div>
-                                    <span class="r-duration-badge">لمدة 12 شهر (إجمالي 920 ج)</span>
+                                    <span class="r-duration-badge">لمدة 15 شهر (50 ج قبل الضريبة)</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Router 2: VDSL High End -->
                         <div class="router-item-card high-end">
-                            <div class="router-badge gold">الأعلى أداءً 🔥</div>
+                            <div class="router-badge gold">الأعلى أداءً Dual-Band ⚡</div>
                             <div class="router-icon-wrap">
                                 <i data-lucide="cpu" class="r-icon"></i>
                             </div>
+                            <div class="router-model-tag">HUAWEI DN8245V / ZTE H188A</div>
                             <h3>راوتر VDSL (High End)</h3>
-                            <p class="router-specs">يدعم السرعات العالية جداً / يدعم الفايبر FTTH / WiFi ثنائي النطاق (Dual-Band) / تغطية ممتازة</p>
+                            <p class="router-specs">يدعم السرعات الفائقة والألياف الضوئية FTTH / تردد مزدوج 2.4GHz & 5GHz / تغطية موسعة فائقة</p>
                             
                             <div class="router-price-details">
                                 <div class="r-price-box cash">
                                     <span class="r-label">سعر الكاش (شامل الضريبة)</span>
                                     <div class="r-price-val">
-                                        <span class="original-price">1,710 ج</span>
+                                        <span class="original-price" id="vdslHighEndOriginalPrice">1,710 ج</span>
                                         <span class="current-price" id="vdslHighEndCashPrice">855 ج</span>
                                     </div>
-                                    <span class="r-discount-badge" id="vdslHighEndDiscountBadge">خصم 50%</span>
+                                    <span class="r-discount-badge" id="vdslHighEndDiscountBadge">خصم 50% للجدد</span>
                                 </div>
                                 <div class="r-price-box installment">
                                     <span class="r-label">نظام التقسيط</span>
                                     <div class="r-price-val">
                                         <span class="current-price">57 ج <span>/ شهرياً</span></span>
                                     </div>
-                                    <span class="r-duration-badge">لمدة 30 شهر (إجمالي 1,710 ج)</span>
+                                    <span class="r-duration-badge">لمدة 30 شهر (للعملاء الجدد والحاليين)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 3: Home DSL Paid Visit -->
+                        <div class="router-item-card paid-visit">
+                            <div class="router-badge blue">خدمة فنية معتمدة 🛠️</div>
+                            <div class="router-icon-wrap visit-icon">
+                                <i data-lucide="wrench" class="r-icon"></i>
+                            </div>
+                            <div class="router-model-tag">Home DSL Support</div>
+                            <h3>الزيارة المنزلية الفنية</h3>
+                            <p class="router-specs">زيارة فني الدعم المتخصص لمنزل العميل لفحص الخط، التوصيلات، كشف الأعطال وحل مشاكل السرعة ميدانياً.</p>
+                            
+                            <div class="router-price-details single-col">
+                                <div class="r-price-box cash visit-box">
+                                    <span class="r-label">سعر الزيارة للعملاء الحاليين</span>
+                                    <div class="r-price-val">
+                                        <span class="current-price highlight-price">342 ج</span>
+                                        <span class="vat-tag">شاملة ضريبة القيمة المضافة</span>
+                                    </div>
+                                    <span class="r-discount-badge info">تضاف على حساب العميل أو تُسدد وفق الإجراء المتبع</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Router Replacement & Return Policy Dedicated Bar -->
+                <div class="dsl-policy-card">
+                    <div class="policy-card-header">
+                        <div class="policy-header-left">
+                            <div class="policy-icon-badge">
+                                <i data-lucide="shield-check"></i>
+                            </div>
+                            <div>
+                                <div class="policy-title-row">
+                                    <h2>شروط وسياسة استبدال واسترجاع أجهزة الراوتر</h2>
+                                    <span class="policy-live-tag">نشرة تشغيلية معتمدة 2026</span>
+                                </div>
+                                <p>الدليل الشامل لاستبدال راوترات Home Internet و Home Wireless وقواعد الضمان وفروع الـ Router Hubs</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Navigation Tabs -->
+                    <div class="policy-tabs-nav" id="dslPolicyTabs">
+                        <button class="policy-tab-btn active" data-tab="rules">
+                            <i data-lucide="file-check-2"></i>
+                            <span>الشروط الأساسية والضمان</span>
+                        </button>
+                        <button class="policy-tab-btn" data-tab="first30">
+                            <i data-lucide="clock"></i>
+                            <span>خلال أول 30 يوم</span>
+                        </button>
+                        <button class="policy-tab-btn" data-tab="after30">
+                            <i data-lucide="building-2"></i>
+                            <span>بعد أول 30 يوم وفروع Hubs</span>
+                        </button>
+                        <button class="policy-tab-btn" data-tab="special">
+                            <i data-lucide="store"></i>
+                            <span>المنافذ الخاصة</span>
+                        </button>
+                    </div>
+
+                    <!-- Policy Content Panels -->
+                    <div class="policy-panels-wrap">
+                        <!-- Panel 1: General Rules -->
+                        <div class="policy-panel active" id="policyPanel-rules">
+                            <div class="policy-rules-grid">
+                                <div class="policy-rule-box">
+                                    <div class="rule-icon"><i data-lucide="file-text"></i></div>
+                                    <div class="rule-text">
+                                        <h4>التقرير الفني أو الـ SR شرط إلزامي</h4>
+                                        <p>شرط أساسي حصول العميل على <strong>تقرير فني معتمد</strong> لراوتر DSL، أو <strong>طلب SR من فريق Data Team</strong> لراوتر Home Wireless يفيد بأن الجهاز معيب ولا يعمل ويجب استبداله.</p>
+                                    </div>
+                                </div>
+                                <div class="policy-rule-box">
+                                    <div class="rule-icon"><i data-lucide="shield-alert"></i></div>
+                                    <div class="rule-text">
+                                        <h4>سريان فترة الضمان (سنة واحدة)</h4>
+                                        <p>الاستبدال يتم داخل فترة الضمان الساري فقط <strong>(سنة واحدة فقط من تاريخ الشراء)</strong> الموثق بنظام المبيعات والفاتورة.</p>
+                                    </div>
+                                </div>
+                                <div class="policy-rule-box">
+                                    <div class="rule-icon"><i data-lucide="package-check"></i></div>
+                                    <div class="rule-text">
+                                        <h4>حالة الجهاز واكتمال الملحقات</h4>
+                                        <p>يجب أن يكون الراوتر بنفس حالته الأصلية <strong>(خالٍ تماماً من أي كسر فيزيائي أو تلف بالسوائل)</strong>، ومعه كافة ملحقاته (الشاحن، الكرتونة، والسبلتر).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2: First 30 Days -->
+                        <div class="policy-panel" id="policyPanel-first30">
+                            <div class="policy-timeline-card first-30">
+                                <div class="timeline-badge-bar">
+                                    <span class="timeline-status-chip instant">استبدال واسترجاع فوري ⚡</span>
+                                    <span class="timeline-scope">متاح في أي فرع من فروع أورنج على مستوى الجمهورية</span>
+                                </div>
+                                <div class="timeline-steps">
+                                    <div class="timeline-step">
+                                        <span class="step-num">1</span>
+                                        <div class="step-content">
+                                            <h5>إجراء الـ Return والتسليم الفوري</h5>
+                                            <p>يتم عمل Return للراوتر المعيب، وتسليم العميل راوتر جديد فوراً من <strong>المخزون التجاري بالفرع (Commercial Stock)</strong>.</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-step">
+                                        <span class="step-num">2</span>
+                                        <div class="step-content">
+                                            <h5>في حالة وجود خصم سابق على الراوتر</h5>
+                                            <p>يجب على الموظف إرسال إيميل رسمي يتضمن (إيصال Wincash Receipt + صورة Screenshot لبيانات العميل ورقم الـ SR ورد الـ Data Team).</p>
+                                            <div class="email-action-box">
+                                                <span class="email-label">الإيميل المعتمد لرفع الطلب:</span>
+                                                <code class="email-address">amr.mgamal@orange.com</code>
+                                                <button class="copy-email-btn" onclick="window.copyText('amr.mgamal@orange.com', 'إيميل المتابعة')">
+                                                    <i data-lucide="copy"></i>
+                                                    <span>نسخ الإيميل</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 3: After 30 Days -->
+                        <div class="policy-panel" id="policyPanel-after30">
+                            <div class="after30-dual-grid">
+                                <!-- Route A: Hubs -->
+                                <div class="route-box hub-route">
+                                    <div class="route-header">
+                                        <div class="route-badge instant">استبدال فوري 🚀</div>
+                                        <h4>فروع الـ Router Hubs (14 فرعاً معتمداً)</h4>
+                                        <p>يستبدل الراوتر فوراً بـ <strong>(Replacement Router)</strong> عند زيارة أي فرع من فروع الـ Hubs التالية:</p>
+                                    </div>
+                                    <div class="hubs-chips-grid">
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> كايرو فيستيفال</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> داندي مول</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> مول العرب</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> المساحة</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> المهندسين</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> مدينة نصر</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> نادي الشمس</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> نيو كايرو قطامية</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> المعادي</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> سموحة</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> بني سويف</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> سوهاج</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> أسوان</span>
+                                        <span class="hub-chip"><i data-lucide="map-pin"></i> الأقصر</span>
+                                    </div>
+                                </div>
+
+                                <!-- Route B: Non-Hubs -->
+                                <div class="route-box normal-route">
+                                    <div class="route-header">
+                                        <div class="route-badge delayed">خلال 7 أيام عمل ⏳</div>
+                                        <h4>الفروع الأخرى (غير فروع الـ Hubs)</h4>
+                                        <p>يقوم الموظف برفع طلب راوتر بديل عبر الإيميل، ويصل الراوتر البديل للفرع خلال 7 أيام عمل.</p>
+                                    </div>
+                                    <div class="route-requirements">
+                                        <div class="req-item"><i data-lucide="check"></i> صورة Scan للتقرير الفني موقع ومختوم بختم الفرع وتوقيع مدير الفرع.</div>
+                                        <div class="req-item"><i data-lucide="check"></i> صورة إيصال الدفع Wincash + ملف Excel Sheet المرفق مستوفياً البيانات.</div>
+                                    </div>
+                                    <div class="email-action-box">
+                                        <span class="email-label">إرسال الطلب للأستاذة هبة الله:</span>
+                                        <code class="email-address">hebabdelhamid.ext@orange.com</code>
+                                        <button class="copy-email-btn" onclick="window.copyText('hebabdelhamid.ext@orange.com', 'إيميل استبدال الراوتر')">
+                                            <i data-lucide="copy"></i>
+                                            <span>نسخ الإيميل</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 4: Special Channels -->
+                        <div class="policy-panel" id="policyPanel-special">
+                            <div class="special-channel-card">
+                                <div class="special-icon"><i data-lucide="alert-triangle"></i></div>
+                                <div class="special-content">
+                                    <h4>قنوات ومنافذ البيع الخاصة (Special Channels)</h4>
+                                    <p>في حالة شراء الراوتر من أحد المنافذ والقنوات التالية:</p>
+                                    <div class="special-tags">
+                                        <span class="special-tag">Air Port (مطارات)</span>
+                                        <span class="special-tag">Mini Boutique</span>
+                                        <span class="special-tag">Kiosks (أكشاك)</span>
+                                        <span class="special-tag">Mini Van (منافذ متنقلة)</span>
+                                    </div>
+                                    <div class="special-alert-banner">
+                                        ⚠️ <strong>قاعدة حصرية:</strong> يتم استبدال الراوتر حصراً من <u>نفس الفرع أو المنفذ</u> الذي تم الشراء منه مباشرة، ولا يتم استبداله من الفروع الاعتيادية.
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1398,59 +1614,72 @@
             </div>
         </section>
 
-        <!-- ===== TARGET TRACKER TAB ===== -->
-        <section id="trackerSection" class="tab-content tracker-tab">
-            <div class="tracker-header">
-                <div class="tracker-title-group">
-                    <h2>أداء التارجت اليومي</h2>
-                    <span id="trackerDateBadge" class="tracker-date-badge">—</span>
+        <!-- ===== CAPSULE SECTION (2026 OFFICIAL ORANGE AUDIT SHEET) ===== -->
+        <section id="capsuleSection" class="tab-content">
+            <section class="hero capsule-hero">
+                <div class="capsule-hero-badge">
+                    <i data-lucide="shield-check"></i>
+                    <span>نشرة التفتيش الميداني الرسمية • Official CX & Quality Sheet</span>
                 </div>
-                <div class="tracker-header-actions">
-                    <button id="shareTrackerBtn" class="tracker-share-btn">
-                        <i data-lucide="share-2"></i> مشاركة
-                    </button>
-                    <button id="resetTrackerBtn" class="tracker-reset-btn">
-                        <i data-lucide="refresh-ccw"></i> شفت جديد
-                    </button>
-                </div>
-            </div>
-
-            <!-- Hero KPI Gauge -->
-            <div class="hero-gauge-container">
-                <div class="gauge-ring">
-                    <svg viewBox="0 0 100 100">
-                        <circle class="gauge-bg" cx="50" cy="50" r="45"></circle>
-                        <circle class="gauge-fill" id="kpiGaugeFill" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="283"></circle>
-                    </svg>
-                    <div class="gauge-center">
-                        <span id="kpiTotalValue">0</span>%
-                        <small>Total KPI</small>
+                <h1>كابسولة الزيارات والتفتيش <br><span class="gradient-text">Orange Visits Capsule</span></h1>
+                <p>الدليل الشامل للـ 24 بنداً المعتمدة في زيارات التقييم الميداني، المتسوق السري، والجودة (CX & Quality Visits).</p>
+                
+                <!-- Quick Search & Control Row -->
+                <div class="container capsule-controls-container">
+                    <div class="capsule-search-box">
+                        <i data-lucide="search" class="c-search-icon"></i>
+                        <input type="text" id="capsuleSearchInput" placeholder="ابحث في الكبسولة (بالاسم، كود الخدمة، رقم SR، أو الكلمات المفتاحية)..." autocomplete="off">
+                        <span class="capsule-count-badge" id="capsuleItemCount">24 بند</span>
                     </div>
-                </div>
-                <div id="kpiAlertMessage" class="kpi-alert-msg" style="display: none;"></div>
-                <div id="kpiAchievedCounter" class="kpi-achieved-counter">0 / 7 مؤشرات محققة</div>
-            </div>
 
-            <!-- Interactive SVG Progress Chart -->
-            <div class="tracker-chart-card">
-                <div class="chart-header">
-                    <div class="chart-header-title">
-                        <i data-lucide="bar-chart-3"></i>
-                        <h3>مخطط تحقيق مؤشرات الأداء</h3>
-                    </div>
-                    <span class="chart-subtitle">رسم بياني تفاعلي يوضح نسبة إنجاز كل مؤشر (اضغط أو مرر للتحليل)</span>
-                </div>
-                <div class="chart-body-wrapper">
-                    <div class="svg-chart-container" style="width: 100%; overflow: hidden;">
-                        <svg id="kpiTrendChart" class="svg-progress-chart" style="width: 100%; height: auto; display: block; min-width: 0 !important;"></svg>
-                    </div>
-                    <div id="chartTooltip" class="chart-tooltip" style="opacity: 0; pointer-events: none;"></div>
-                </div>
-            </div>
+                    <!-- Modern Drop List Filters (Zero Horizontal Swipe) -->
+                    <div class="capsule-droplist-wrapper">
+                        <!-- Category Drop List -->
+                        <div class="c-droplist-box">
+                            <i data-lucide="layers" class="c-select-icon"></i>
+                            <select id="capsuleCategorySelect" class="c-modern-select" aria-label="تصفية حسب التصنيف">
+                                <option value="all">🌟 جميع التصنيفات (24 بنداً)</option>
+                                <option value="scripts">💬 السكربتات والمحادثة (6 بنود)</option>
+                                <option value="offers">🎁 الباقات والعروض (7 بنود)</option>
+                                <option value="operations">⚙️ العمليات وطلبات SR (8 بنود)</option>
+                                <option value="store">🏬 الفرع والمظهر (3 بنود)</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="c-select-arrow"></i>
+                        </div>
 
-            <!-- Tracker Inputs Grid -->
-            <div class="tracker-grid">
-                <!-- Javascript will inject inputs here -->
+                        <!-- Quick Jump Item Drop List -->
+                        <div class="c-droplist-box">
+                            <i data-lucide="list-ordered" class="c-select-icon"></i>
+                            <select id="capsuleJumpSelect" class="c-modern-select" aria-label="انتقال مباشر لبند">
+                                <option value="">⚡ الانتقال المباشر لبند (01 - 24)...</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="c-select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <!-- Toolbar Actions -->
+                    <div class="capsule-toolbar">
+                        <span class="c-toolbar-hint"><i data-lucide="touchpad"></i> اضغط على أي بند لإظهاره كـ Drop List منسدل</span>
+                        <div class="c-toolbar-actions">
+                            <button id="capsuleExpandAllBtn" class="c-tool-btn" type="button" onclick="window.expandAllCapsuleItems ? window.expandAllCapsuleItems() : null">
+                                <i data-lucide="chevrons-down"></i>
+                                <span>فتح الكل</span>
+                            </button>
+                            <button id="capsuleCollapseAllBtn" class="c-tool-btn" type="button" onclick="window.collapseAllCapsuleItems ? window.collapseAllCapsuleItems() : null">
+                                <i data-lucide="chevrons-up"></i>
+                                <span>طي الكل</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Unified Single-Page Capsule Stream (Zero Horizontal Scroll • 100% Mobile Fit) -->
+            <div class="container capsule-stream-container">
+                <div class="capsule-items-grid" id="capsuleItemsGrid">
+                    <!-- 24 Items dynamically injected by capsule.js -->
+                </div>
             </div>
         </section>
 
@@ -1473,7 +1702,11 @@
             <p>&copy; 2026 Orange Egypt - للاستخدام الداخلي فقط</p>
             <div class="signature">
                 <div class="developer-info">
-                    Developed by <strong>Mohamed issa</strong> <span class="wolf-icon">🐺</span>
+                    <div class="dev-signature-pill-footer">
+                        <span class="wolf-icon-lux">🐺</span>
+                        <span class="dev-author-name">MOHAMED ISSA</span>
+                        <span class="dev-role-badge">DEVELOPER</span>
+                    </div>
                 </div>
                 <a href="https://wa.me/201205979779" target="_blank" class="whatsapp-link"
                     aria-label="تواصل عبر الواتساب" title="تواصل عبر الواتساب">
@@ -1567,9 +1800,11 @@
 
     <script src="freemax.js" defer></script>
     <script src="assistant.js" defer></script>
+    <script src="splash-hero.js?v=24"></script>
+    <script src="capsule.js?v=24" defer></script>
     <script src="app.js" defer></script>
     <script src="calculators.js" defer></script>
-    <script src="tracker.js" defer></script>
+    
 
     <script>
         // PWA Service Worker Registration with Update Detection
@@ -1623,6 +1858,79 @@
         <span>أنت حالياً غير متصل بالإنترنت. (الوضع الاوفلاين نشط)</span>
     </div>
     <script src="skiper.js" defer></script>
+    <script>
+    // ================================================================
+    // AMBIENT MARS COSMIC DUST (Subtle, Butter-Smooth 60fps on Mobile)
+    // ================================================================
+    (function initCosmicDust() {
+        const cvs = document.getElementById('bgDustCanvas');
+        if (!cvs) return;
+        const ctx = cvs.getContext('2d');
+        let W = window.innerWidth, H = window.innerHeight;
+        cvs.width = W; cvs.height = H;
+
+        const isMob = W < 768;
+        const DUST_COUNT = isMob ? 16 : 24;
+
+        // Pre-rendered radial glow particle sprite for zero CPU draw overhead
+        const sprite = document.createElement('canvas');
+        sprite.width = 32; sprite.height = 32;
+        const sCtx = sprite.getContext('2d');
+        const rad = sCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+        rad.addColorStop(0, 'rgba(255, 220, 175, 0.95)');
+        rad.addColorStop(0.35, 'rgba(255, 140, 50, 0.45)');
+        rad.addColorStop(1, 'transparent');
+        sCtx.fillStyle = rad;
+        sCtx.fillRect(0, 0, 32, 32);
+
+        const motes = Array.from({ length: DUST_COUNT }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 2 + Math.random() * 7,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: -(0.25 + Math.random() * 0.45), // gentle upward cosmic float
+            p: Math.random() * 6.28
+        }));
+
+        let isScrolling = false;
+        let scrollTimeout = null;
+        window.addEventListener('scroll', () => {
+            isScrolling = true;
+            if (scrollTimeout) clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                isScrolling = false;
+            }, 80);
+        }, { passive: true });
+
+        let lastT = performance.now();
+        function draw(now) {
+            requestAnimationFrame(draw);
+            if (document.hidden || isScrolling) return; // pause during active scrolling and when in background
+            const dt = Math.min((now - lastT) * 0.001, 0.05);
+            lastT = now;
+            const t = now * 0.001;
+
+            ctx.clearRect(0, 0, W, H);
+            motes.forEach(m => {
+                m.x += m.vx + Math.sin(t * 0.7 + m.p) * 0.28;
+                m.y += m.vy;
+                if (m.y < -20) { m.y = H + 20; m.x = Math.random() * W; }
+                if (m.x < -20) m.x = W + 20;
+                if (m.x > W + 20) m.x = -20;
+
+                const alpha = 0.35 + 0.45 * Math.pow(Math.sin(t * 0.6 + m.p), 2);
+                ctx.globalAlpha = alpha;
+                ctx.drawImage(sprite, m.x - m.r, m.y - m.r, m.r * 2, m.r * 2);
+            });
+        }
+        requestAnimationFrame(draw);
+
+        window.addEventListener('resize', () => {
+            W = window.innerWidth; H = window.innerHeight;
+            cvs.width = W; cvs.height = H;
+        }, { passive: true });
+    })();
+    </script>
 </body>
 
 </html>

@@ -1,0 +1,15 @@
+# Agent & IDE config
+.agent/
+.agents/
+.gemini/
+.vscode/
+.idea/
+
+# OS and Scratch Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*.tmp
+*.log

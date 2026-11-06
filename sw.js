@@ -1,10 +1,16 @@
-const CACHE_NAME = 'orange-sr-pwa-v9';
+const CACHE_NAME = 'orange-sr-pwa-v24';
 const STATIC_ASSETS = [
     './',
     './index.html',
     './style.css',
     './bento.css',
     './assistant.css',
+    './skiper.css',
+    './ui-ux-pro-max.css',
+    './orange-hero.html',
+    './three.min.js',
+    './splash-hero.js',
+    './capsule.js',
     './app.js',
     './data.js',
     './hunts.js',

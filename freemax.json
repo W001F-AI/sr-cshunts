@@ -7,7 +7,7 @@
     "Facebook و WhatsApp بلس مكملين معاك طول الشهر"
   ],
   "globalPerks": [
-    { "icon": "shopping-cart", "label": "خصومات كازيون", "detail": "خصومات لحد 100 جنيه على كل منتجات كازيون ماركت.", "color": "#FF7900" },
+    { "icon": "shopping-cart", "label": "فلوسك رجعالك (كازيون)", "detail": "خصم حتى 100 جنيه على منتجات كازيون ماركت ابتداءً من فري ماكس 80 عبر تطبيق Max it أو طلب #02#.", "color": "#FF7900" },
     { "icon": "music", "label": "Spotify Premium", "detail": "اشتراكات لحد 3 شهور ببلاش لعملاء فري ماكس.", "color": "#1DB954" },
     { "icon": "package", "label": "Amazon Prime", "detail": "3 شهور ببلاش (توصيل مجاني + Prime Video).", "color": "#FF9900" },
     { "icon": "wallet", "label": "اورنچ كاش", "detail": "50% وحدات زيادة هدية لما تجدد من اورنچ كاش.", "color": "#FF7900" }
@@ -111,7 +111,7 @@
     "units": "1,800",
     "renewalPrice": 50,
     "tagline": "أكبر باقة أسبوعية",
-    "channels": ["Siebel", "My Orange", "OPay", "MagicPay", "الأمان ممكن", "ضامن", "أمان", "Fawry"],
+    "channels": ["Siebel", "Max it", "OPay", "MagicPay", "الأمان ممكن", "ضامن", "أمان", "Fawry"],
     "hasPerks": false
   }
 }

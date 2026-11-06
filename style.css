@@ -3,9 +3,9 @@
     --primary-light: #ff9233;
     --primary-dark: #cc6100;
     --primary-glow: rgba(255, 121, 0, 0.4);
-    --bg-dark: #080a0e;
-    --surface: #141823;
-    --surface-light: #1e2433;
+    --bg-dark: #0d0503;
+    --surface: #180a06;
+    --surface-light: #240f09;
     --text: #f8fafc;
     --text-muted: #94a3b8;
     --glass-bg: rgba(20, 24, 35, 0.7);
@@ -331,12 +331,12 @@ header {
 
 body {
     font-family: 'Cairo', 'Inter', sans-serif;
-    background-color: var(--bg-dark);
+    background: radial-gradient(58% 72% at 50% 47%, #d0591f 0%, #a23f12 32%, #6b2409 62%, #3b1405 100%) fixed !important;
+    background-color: #3b1405 !important;
     color: var(--text);
     overflow-x: hidden;
-    min-height: 100%;
+    min-height: 100vh;
     direction: rtl;
-    /* iOS Safari: prevent bounce scroll causing layout issues */
     -webkit-overflow-scrolling: touch;
 }
 
@@ -422,7 +422,7 @@ button,
 .blob.dark {
     width: 400px;
     height: 400px;
-    background: #4f46e5;
+    background: #c04a14;
     bottom: -100px;
     left: -100px;
     animation-delay: -5s;
@@ -6178,7 +6178,7 @@ mark.search-highlight {
 .aura-2 {
     width: 600px;
     height: 600px;
-    background: #4f46e5;
+    background: #c04a14;
     bottom: -100px;
     right: -100px;
     animation-delay: -5s;
@@ -9337,5 +9337,27 @@ body.pview-managed .premier-sub-view.active,
     .c-share-wa-btn {
         width: 100% !important;
         justify-content: center !important;
+    }
+}
+
+/* ==========================================================================
+   WARM OBSIDIAN THEME HARMONIZATION (UNIVERSAL CARDS & BACKGROUND)
+   ========================================================================== */
+.sr-card, .hunt-card, .bento-card, .tab-panel {
+    background: linear-gradient(150deg, rgba(35, 18, 12, 0.82) 0%, rgba(18, 9, 6, 0.94) 100%) !important;
+    border: 1px solid rgba(255, 121, 0, 0.24) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 200, 160, 0.14) !important;
+}
+
+.sr-card:hover, .hunt-card:hover, .bento-card:hover {
+    border-color: rgba(255, 140, 30, 0.55) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 121, 0, 0.2) !important;
+}
+
+@media (max-width: 768px) {
+    body {
+        background: radial-gradient(ellipse 100% 50% at 50% 0%, rgba(208, 89, 31, 0.32) 0%, rgba(107, 36, 9, 0.15) 45%, #100502 80%, #080302 100%) !important;
+        background-attachment: scroll !important;
     }
 }
