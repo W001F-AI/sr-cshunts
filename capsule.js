@@ -1,12 +1,12 @@
 /**
- * ORANGE ENCYCLOPEDIA - CAPSULE MODULE (2026 OFFICIAL AUDIT SHEET)
- * Comprehensive Field Guidelines for CX & Quality Visits
+ * ORANGE ENCYCLOPEDIA - CAPSULE MODULE (2026 OFFICIAL SHEET)
+ * Comprehensive Field Guidelines, Official Scripts & Service Offers
  */
 
 (function() {
     'use strict';
 
-    // 24 Official Items transcribed from the Orange Visits Sheet + Latest Updates
+    // 24 Official Items transcribed from the Orange Capsule Sheet + Latest Updates
     const CAPSULE_DATA = [
         {
             id: 'qmatic-facade',
@@ -16,7 +16,7 @@
             badge: 'واجهة وصالة الفرع',
             scriptEn: 'adjusted date & time & screen + اليافطة منورة',
             arabicAction: 'التأكد من إضاءة يافطة الفرع بالكامل + ضبط التاريخ والوقت والشاشات ونظام الـ Qmatic.',
-            tags: ['Qmatic', 'Facade', 'شاشة', 'اليافطة', 'وقت'],
+            tags: ['Qmatic', 'Facade', 'شاشة', 'اليافطة', 'وقت', 'تاريخ'],
             isSpoken: false
         },
         {
@@ -36,7 +36,7 @@
             categoryLabel: 'السكربتات والمحادثة',
             title: 'Scripts (Welcome & Upsell)',
             badge: 'سكربت الترحيب الإلزامي',
-            scriptEn: 'Mandatory Scripts for upselling (MNP / DSL / OC / Max it)',
+            scriptEn: 'Mandatory Scripts for upselling ( / MNP/DSL/OC/ Max it) + صباح /مساء الخير - أقدر أساعد حضرتك أزاي',
             spokenText: 'صباح / مساء الخير - أقدر أساعد حضرتك إزاي؟',
             arabicAction: 'استقبال العميل بالترحيب الإلزامي + تطبيق سكربتات البيع والترقية لخدمات (MNP / DSL / Orange Cash / Max it).',
             tags: ['Welcome', 'Upsell', 'صباح الخير', 'مساء الخير', 'MNP', 'DSL', 'OC', 'Max it'],
@@ -48,78 +48,56 @@
             categoryLabel: 'السكربتات والمحادثة',
             title: 'Free Max',
             badge: 'باقات فري ماكس',
-            scriptEn: 'NEW Free Max chitchat is available in all station',
-            arabicAction: 'ورقة ونصوص محادثة فري ماكس الجديدة متاحة في كل محطة خدمة (Station) + شرح كل مميزات الباقة للعميل بالتفصيل.',
-            tags: ['Free Max', 'فريك ماكس', 'chitchat', 'شرح'],
+            scriptEn: 'NEW Free Max chit chat is available in all station + بشرح منها كل حاجه للعميل',
+            arabicAction: 'نصوص محادثة فري ماكس الجديدة متاحة في كل محطة خدمة (Station) + شرح كل مميزات الباقة للعميل بالتفصيل.',
+            tags: ['Free Max', 'فري ماكس', 'chitchat', 'شرح'],
             isSpoken: false
         },
         {
-            id: 'postpaid-nba',
+            id: 'postpaid-premier',
             category: 'scripts',
             categoryLabel: 'السكربتات والمحادثة',
-            title: 'Postpaid + NBA',
-            badge: 'الفواتير وعروض NBA',
-            scriptEn: 'New Postpaid chitchat and offers on every station',
-            arabicAction: 'نصوص محادثة الفاتورة وعروض الـ NBA متوفرة في كل محطة خدمة + شرح كافة المزايا والعروض للعميل.',
-            tags: ['Postpaid', 'NBA', 'فاتورة', 'عروض'],
+            title: 'Postpaid - Premier new features',
+            badge: 'مميزات وعروض بريمير الجديدة',
+            scriptEn: 'New Postpaid chitchat and offers on every station بشرح منها كل حاجه للعميل - Wtour - youtube premium - Egypt Air',
+            arabicAction: 'نصوص محادثة الفاتورة وعروض Premier الجديدة متوفرة في كل محطة خدمة (Station) لشرح كافة المميزات للعميل بالتفصيل، بما فيها: اشتراك YouTube Premium، شراكة Egypt Air، ومزايا Wtour للسفر والسياحة.',
+            tags: ['Postpaid', 'Premier', 'Wtour', 'YouTube Premium', 'Egypt Air', 'فاتورة', 'عروض', 'محادثة', 'بريمير'],
             isSpoken: false
         },
         {
-            id: 'super-max-250',
+            id: 'super-max-290',
             category: 'offers',
             categoryLabel: 'الباقات والعروض',
-            title: 'Super Max 250',
-            badge: 'تعريفة فواتير جديدة',
+            title: 'Super Max 290',
+            badge: 'تعريفة فواتير سوبر ماكس 290',
             scriptEn: 'New Postpaid tariff - 14500 units (calls and net)',
-            arabicAction: 'باقة الفواتير الجديدة سوبر ماكس 250: تمنح العميل 14,500 وحدة تستخدم للمكالمات والإنترنت.',
-            tags: ['Super Max', '250', '14500', 'وحدات', 'Postpaid'],
+            arabicAction: 'تعريفة الفواتير الشهرية الجديدة Super Max 290: تمنح العميل 14,500 وحدة شهرياً صالحة للاستخدام في المكالمات والإنترنت.',
+            tags: ['Super Max', '290', 'Super Max 290', '14500', 'وحدات', 'Postpaid', 'سوبر ماكس'],
             isSpoken: false
         },
         {
             id: 'max-it',
             category: 'scripts',
             categoryLabel: 'السكربتات والمحادثة',
-            title: 'Max it (تطبيق أورنج)',
-            badge: 'تطبيق Max it الجديد',
-            scriptEn: 'upsell Max it with each customer',
-            spokenText: 'ممكن أنزل لحضرتك تطبيق Max it الجديد لإدارة خطك وشحن الرصيد ومتابعة استهلاكك ومكافآت تحويشة بكل سهولة',
-            arabicAction: 'ترشيح وتفعيل تطبيق Max it (الاسم الجديد لتطبيق أورنج) مع كل عميل يدخل الفرع وشرح مزايا إدارة الخط، استبدال مكافآت تحويشة، وشحن الرصيد.',
-            tags: ['Max it', 'My Orange', 'تطبيق', 'upsell', 'ماكس ات'],
+            title: 'Max IT (تطبيق أورنج الجديد)',
+            badge: 'رابط التطبيق وطلب SR 60619',
+            scriptEn: 'نزل الـ app - حيجيللعميل link الـ - SR 60619',
+            spokenText: 'ممكن أنزل لحضرتك تطبيق Max it الجديد لإدارة خطك واستبدال مكافآت تحويشة وهيوصل لحضرتك رابط التحميل في رسالة فوراً',
+            arabicAction: 'مساعدة العميل في تنزيل تطبيق Max IT الجديد؛ يتم إرسال رابط تنزيل التطبيق مباشرة لهاتفه عن طريق فتح طلب SR 60619.',
+            srCode: '60619',
+            tags: ['Max it', 'Max IT', '60619', 'SR 60619', 'تطبيق', 'app link', 'ماكس ات'],
             isSpoken: true
-        },
-        {
-            id: 'esim',
-            category: 'operations',
-            categoryLabel: 'العمليات والخدمات',
-            title: 'ESIM',
-            badge: 'الشريحة الإلكترونية',
-            scriptEn: 'دايماً موجودة حتى لو الـ stock zero',
-            spokenText: 'ممكن أساعدك نعملها عن طريق تطبيق Max it',
-            arabicAction: 'شريحة الـ ESIM متوفرة ومتاحة دائماً للعملاء حتى في حالة نفاد المخزون الورقي (Stock Zero)؛ يتم توجيه العميل ومساعدته لإصدارها وتفعيلها عبر تطبيق Max it.',
-            tags: ['ESIM', 'شريحة إلكترونية', 'Max it', 'Stock zero'],
-            isSpoken: true
-        },
-        {
-            id: 'sim-swap',
-            category: 'operations',
-            categoryLabel: 'العمليات والخدمات',
-            title: 'Sim SWAP',
-            badge: 'استبدال الشريحة',
-            scriptEn: 'Free 1st time FROM 3G to 4G / 20 LE For 4G to 4G',
-            arabicAction: 'استبدال الشريحة مجاناً (Free) لأول مرة عند الترقية من 3G إلى 4G | تكلفة 20 جنيه للاستبدال من 4G إلى 4G.',
-            tags: ['Sim swap', 'استبدال', '3G', '4G', '20 LE', 'مجانا'],
-            isSpoken: false
         },
         {
             id: 'kazyon',
             category: 'offers',
             categoryLabel: 'الباقات والعروض',
-            title: 'فلوسك رجعالك تاني (فري ماكس وكازيون)',
-            badge: 'خصم حتى 100 جنيه في كازيون',
-            scriptEn: 'فلوسك رجعالك مع فري ماكس وكازيون: خصم لحد 100 جنيه ابتداءً من فري ماكس 80 عبر تطبيق Max it أو #02#',
-            arabicAction: 'عرض "فلوسك رجعالك تاني مع فري ماكس وكازيون":\n• خصم لحد 50 جنيه على: فري ماكس 80 وفري ماكس 115.\n• خصم لحد 100 جنيه على: فري ماكس 175 وفري ماكس 230 وفري ماكس 345.\n• طريقة الاستفادة: ادخل على تطبيق Max it أو اطلب كود #02#.',
+            title: 'Kazyon - فلوسك رجعالك (فري ماكس وكازيون)',
+            badge: 'قسيمة شراء من 50 إلى 150 جنيه',
+            scriptEn: 'بداية من freemax 80 - قسيمة شراء عن طريق Max it بداية من 50 LE الى 150 LE . و عن طريق الأكواد خصم (#02#)',
+            arabicAction: 'عرض فلوسك رجعالك تاني مع فري ماكس وكازيون:\n• قسيمة شراء عبر تطبيق Max it تبدأ من 50 جنيه وتصل إلى 150 جنيه ابتداءً من فري ماكس 80.\n• خصم كازيون عبر الأكواد بالاتصال بكود #02#:\n  - لحد 50 جنيه على: فري ماكس 80 وفري ماكس 115.\n  - لحد 100 جنيه على: فري ماكس 175 وفري ماكس 230 وفري ماكس 345.',
             quickCode: '#02#',
-            tags: ['Kazyon', 'كازيون', 'freemax', 'فري ماكس', 'فلوسك رجعالك', 'خصم', '#02#', 'Max it', '100LE', '50LE', 'كازيون ماركت'],
+            tags: ['Kazyon', 'كازيون', 'freemax', 'فري ماكس', 'فلوسك رجعالك', 'خصم', '#02#', 'Max it', '150 LE', '50 LE', '100 LE'],
             isSpoken: false
         },
         {
@@ -137,11 +115,55 @@
             id: 'oc-offer',
             category: 'offers',
             categoryLabel: 'الباقات والعروض',
-            title: 'OC - Offer (Orange Cash)',
-            badge: 'عرض أورنج كاش',
-            scriptEn: '10000 units for 3 days',
-            arabicAction: 'عرض محفظة أورنج كاش: 10,000 وحدة مجانية صالحة لمدة 3 أيام.',
-            tags: ['Orange Cash', 'OC', '10000', 'وحدات', '3 days'],
+            title: 'OC - Offer (عروض أورنج كاش)',
+            badge: 'عرض 5000 وحدة مجانية',
+            scriptEn: '5000 units for 3 days',
+            arabicAction: 'عرض محفظة أورنج كاش (Orange Cash): يمنح العميل 5,000 وحدة مجانية صالحة للاستخدام لمدة 3 أيام.',
+            tags: ['Orange Cash', 'OC', '5000', 'وحدات', '3 days', 'أورنج كاش'],
+            isSpoken: false
+        },
+        {
+            id: 'h4g-5g-offer',
+            category: 'offers',
+            categoryLabel: 'الباقات والعروض',
+            title: 'H4G & 5G - Offer (عروض الراوتر الهوائي)',
+            badge: 'خصم 50% وقسط 105 ج وإنترنت مجاني',
+            scriptEn: 'New: -50% device cash (starting 140) except 1000 GB / Installment: 105 LE / 24 months for Premier & Ogold / 50% free extra internet via Max it',
+            arabicAction: 'عروض الراوتر الهوائي 4G و 5G (Home Wireless):\n• العملاء الجدد: خصم 50% على سعر الراوتر كاش (يبدأ من باقة 140) ما عدا باقة 1000 GB.\n• نظام التقسيط: 105 جنيه شهرياً لمدة 24 شهر لعملاء Premier وعملاء Ogold.\n• إنترنت مجاني 50% إضافي: على باقات 140 فأعلى للعملاء الجدد، وللعملاء الحاليين عند التجديد أو الترقية حصرياً عبر تطبيق Max it.',
+            tags: ['H4G', '5G', 'Home Wireless', 'هوائي', 'خصم 50%', '105 LE', 'Premier', 'Ogold', 'Max it', 'إنترنت ببلاش 50%'],
+            isSpoken: false
+        },
+        {
+            id: 'dsl-offer',
+            category: 'offers',
+            categoryLabel: 'الباقات والعروض',
+            title: 'DSL - Offer (عروض الراوتر المنزلي)',
+            badge: 'عروض الراوتر 1710 ج وقسط 57 ج',
+            scriptEn: 'High end Router: New customer: 50% (855 LE) / Exist customer: 1710 LE / 50% extra internet for 3 months / Installment: 57 LE for existing & new',
+            arabicAction: 'عروض راوتر High-End (HUAWEI DN8245V أو ZTE H188A):\n• للعملاء الجدد: خصم 50% كاش بسعر 855 جنيه.\n• للعملاء الحاليين: السعر أصبح 1710 جنيه كاش (سعر الراوتر المحدث).\n• متاح نظام التقسيط: 57 جنيه شهرياً للعملاء الحاليين والجدد.\n• عرض إضافي: 50% إنترنت زيادة مجاناً لمدة 3 شهور.',
+            tags: ['DSL', 'راوتر', 'High end', '855 LE', '1710', '1710 LE', 'DN8245V', 'H188A', 'إنترنت ببلاش', '57 LE'],
+            isSpoken: false
+        },
+        {
+            id: 'data-offer-go',
+            category: 'offers',
+            categoryLabel: 'الباقات والعروض',
+            title: 'Data - Offer (عروض باقات GO من أورنج كاش)',
+            badge: '100% وحدات زيادة أو 70% ميجابايتس',
+            scriptEn: 'تجديد GO: 100% وحدات زيادة للتجديد من أورنج كاش (Go & Freemax) / 70% ميجابايتس زيادة للتجديد من أورنج كاش (Go & OC)',
+            arabicAction: 'عروض باقات الإنترنت GO عند التجديد عبر محفظة أورنج كاش:\n• 100% وحدات زيادة مجانية عند التجديد من أورنج كاش لباقات Go و Freemax.\n• 70% ميجابايتس زيادة مجانية عند التجديد من أورنج كاش لباقات Go و OC.',
+            tags: ['Data', 'GO', 'Freemax', 'OC', 'أورنج كاش', '100%', '70%', 'وحدات زيادة', 'ميجابايتس'],
+            isSpoken: false
+        },
+        {
+            id: 'cash-out',
+            category: 'operations',
+            categoryLabel: 'العمليات والخدمات',
+            title: 'Cash Out (سحب كاش من المحفظة)',
+            badge: 'توفير السيولة النقدية للسحب',
+            scriptEn: 'هسأل العميل على المبلغ المطلوب وأحاول أوفره بأي شكل: فلوس الإيداعات - أساعد العميل عن طريق الـ ATM - أوجه العميل لأقرب فرع بعد التأكد من وجود المبلغ فيه',
+            arabicAction: 'عند طلب العميل سحب نقدي من أورنج كاش: سؤال العميل عن المبلغ المطلوب ومحاولة توفيره فوراً وتجنب رفض العملية باتباع الخطوات التالية:\n1. استخدام مبالغ الإيداعات النقدية المتوفرة بالفرع.\n2. مساعدة العميل على السحب عبر ماكينة الصراف الآلي (ATM).\n3. توجيه العميل لأقرب فرع أورنج مع ضرورة التأكد مسبقاً من توافر المبلغ المطلوب فيه.',
+            tags: ['Cash out', 'سحب', 'أورنج كاش', 'سيولة', 'ATM', 'إيداعات', 'أقرب فرع'],
             isSpoken: false
         },
         {
@@ -156,47 +178,26 @@
             isSpoken: false
         },
         {
-            id: 'cash-out',
+            id: 'esim',
             category: 'operations',
             categoryLabel: 'العمليات والخدمات',
-            title: 'Cash Out (Orange Cash)',
-            badge: 'سحب كاش من المحفظة',
-            scriptEn: 'هسأل العميل على المبلغ المطلوب وأحاول أوفره بأي شكل',
-            arabicAction: 'في عمليات السحب النقدي من محفظة أورنج كاش: سؤال العميل عن القيمة المطلوبة والعمل على توفير السيولة النقدية للعميل فوراً وتفادي رفض العملية.',
-            tags: ['Cash out', 'سحب', 'أورنج كاش', 'سيولة'],
-            isSpoken: false
+            title: 'ESIM',
+            badge: 'الشريحة الإلكترونية',
+            scriptEn: 'دايماً موجودة حتى لو الـ stock zero - حقول للعميل ممكن أساعدك نعملها عن طريق Max it',
+            spokenText: 'ممكن أساعدك نعملها عن طريق تطبيق Max it بكل سهولة',
+            arabicAction: 'شريحة الـ ESIM متوفرة ومتاحة دائماً للعملاء حتى في حالة نفاد المخزون الورقي (Stock Zero)؛ يتم توجيه العميل ومساعدته لإصدارها وتفعيلها عبر تطبيق Max it.',
+            tags: ['ESIM', 'شريحة إلكترونية', 'Max it', 'Stock zero'],
+            isSpoken: true
         },
         {
-            id: 'h4g-5g-offer',
-            category: 'offers',
-            categoryLabel: 'الباقات والعروض',
-            title: 'H4G and 5G - Offer',
-            badge: 'عروض الراوتر الهوائي 4G / 5G',
-            scriptEn: 'New customers -50% from device price (cash starting 140) except 1000 GB bucket / Installment: 105 LE / 24 months for Eagle - Premier customers / 50% extra internet via Max it',
-            arabicAction: 'خصم 50% للعملاء الجدد على سعر الراوتر كاش (يبدأ من 140 ج) ما عدا باقة 1000GB | قسط 105 جنيه لمدة 24 شهر لعملاء Premier و Eagle | إضافة 50% إنترنت زيادة مجاناً على باقات 140 فأعلى للجدد وللحاليين عند التجديد أو الترقية عبر تطبيق Max it.',
-            tags: ['H4G', '5G', 'Home Wireless', 'هوائي', 'خصم 50%', '105 LE', 'Premier', 'Max it'],
-            isSpoken: false
-        },
-        {
-            id: 'dsl-offer',
-            category: 'offers',
-            categoryLabel: 'الباقات والعروض',
-            title: 'DSL - Offer (عروض الراوتر)',
-            badge: 'عروض الإنترنت المنزلي والراوتر',
-            scriptEn: 'High end Router (DN8245V / H188A): New: 50% (855 LE) / Existing: 1710 LE (25% discount cancelled) / Installment: 57 LE / 50% extra internet for 3 months',
-            arabicAction: 'عروض راوتر High-End (HUAWEI DN8245V أو ZTE H188A):\n• للعملاء الجدد: خصم 50% كاش بسعر 855 جنيه (أو قسط 57 ج/شهر).\n• للعملاء الحاليين: السعر أصبح 1710 جنيه كاش شامل الضريبة (تم إلغاء خصم 25% الذي كان 1282.5 ج / 1285 ج).\n• متاح نظام التقسيط: 57 جنيه شهرياً لمدة 30 شهر للجدد والحاليين.\n• عرض إضافي: 50% إنترنت زيادة مجاناً لمدة 3 شهور.',
-            tags: ['DSL', 'راوتر', 'High end', '855 LE', '1710', '1710 LE', 'DN8245V', 'H188A', 'إلغاء خصم 25%', 'إنترنت ببلاش', '57 LE'],
-            isSpoken: false
-        },
-        {
-            id: 'data-offer-go',
-            category: 'offers',
-            categoryLabel: 'الباقات والعروض',
-            title: 'Data - Offer (GO)',
-            badge: 'عروض باقات Go من أورنج كاش',
-            scriptEn: '30% وحدات زيادة للتجديد من أورنج كاش (Go & Freemax) / 20% ميجابايتس زيادة للتجديد من أورنج كاش (Go & OC)',
-            arabicAction: '30% وحدات إضافية عند تجديد باقات Go و Freemax من خلال محفظة أورنج كاش | 20% ميجابايتس إضافية للتجديد من أورنج كاش لباقات Go.',
-            tags: ['Data', 'Go', 'Freemax', 'أورنج كاش', '30%', '20%'],
+            id: 'sim-swap',
+            category: 'operations',
+            categoryLabel: 'العمليات والخدمات',
+            title: 'Sim SWAP',
+            badge: 'استبدال الشريحة',
+            scriptEn: 'Free 1st time FROM 3G to 4G / 20 LE For 4G to 4G',
+            arabicAction: 'استبدال الشريحة مجاناً (Free) لأول مرة عند الترقية من 3G إلى 4G | تكلفة 20 جنيه للاستبدال من 4G إلى 4G.',
+            tags: ['Sim swap', 'استبدال', '3G', '4G', '20 LE', 'مجانا'],
             isSpoken: false
         },
         {
@@ -205,11 +206,11 @@
             categoryLabel: 'العمليات والخدمات',
             title: 'Wi-Fi Calling / Network Complaint',
             badge: 'شكاوى الشبكة ومكالمات الـ Wi-Fi',
-            scriptEn: 'في حالة ضعف والشكوى من الشبكة استخدام كود #0123# للـ Wi-Fi calling + إنشاء SR 31001',
+            scriptEn: 'في حالة ضعف والشكوى من الشبكة استخدام كود #0123# للـ Wi-Fi calling + إنشاء SR 31001 خاصة بشكاوى الشبكات',
             arabicAction: 'عند شكوى العميل من ضعف التغطية: تفعيل خدمة مكالمات الواي فاي بالاتصال بكود #0123# (المحاسبة بنفس سعر الدقيقة العادية للخط وتعتمد على شبكة الواي فاي الأرضي) + فتح طلب SR 31001 المخصص لشكاوى الشبكات.',
             srCode: '31001',
             quickCode: '#0123#',
-            tags: ['WiFi Calling', 'Network', 'شبكة', 'تغطية', '0123', '31001'],
+            tags: ['WiFi Calling', 'Network', 'شبكة', 'تغطية', '0123', '31001', '#0123#'],
             isSpoken: false
         },
         {
@@ -218,11 +219,22 @@
             categoryLabel: 'العمليات والخدمات',
             title: 'CNAM Feature (إظهار المتصل والرسائل)',
             badge: 'المكالمات والرسائل التسويقية',
-            scriptEn: 'استلام العميل لرسائل تسويقية: إضافة الخدمة وعمل Unbar و SR 11309 / لو الخط مفيش عليه barring نعمل SR 11102',
+            scriptEn: 'في حالة استلام العميل لرسالة المكالمات التسويقية: إضافة الخدمة وعمل Unbar و SR 11309 / لو الخط مفيش عليه barring هنعمل SR 11102',
             arabicAction: 'في حال استلام العميل رسائل أو مكالمات تسويقية: إضافة الخدمة وعمل Unbar وفتح SR 11309 | أما إذا كان الخط لا يوجد عليه أي Barring يتم فتح طلب SR 11102.',
             srCode: '11309',
             secondSrCode: '11102',
             tags: ['CNAM', 'Barring', 'Unbar', 'تسويق', '11309', '11102'],
+            isSpoken: false
+        },
+        {
+            id: 'vas',
+            category: 'operations',
+            categoryLabel: 'العمليات والخدمات',
+            title: 'VAS (الخدمات الترفيهية والإخبارية)',
+            badge: 'إلغاء الاشتراكات والخدمات',
+            scriptEn: 'الإلغاء عن طريق الـ Siebel واللي مش طالع يبقى عن طريق اللينكات زي Deleting Gameloft and TPAY from app link',
+            arabicAction: 'إلغاء الخدمات المضافة (VAS) يتم أولاً عن طريق نظام Siebel، والخدمات التي لا تظهر على النظام يتم إلغاؤها من خلال روابط التطبيقات المباشرة مثل روابط حذف Gameloft و TPAY.',
+            tags: ['VAS', 'خدمات ترفيهية', 'Siebel', 'Gameloft', 'TPAY', 'إلغاء'],
             isSpoken: false
         },
         {
@@ -238,23 +250,12 @@
             isSpoken: false
         },
         {
-            id: 'vas',
-            category: 'operations',
-            categoryLabel: 'العمليات والخدمات',
-            title: 'VAS (الخدمات الترفيهية والإخبارية)',
-            badge: 'إلغاء الاشتراكات والخدمات',
-            scriptEn: 'الإلغاء عن طريق الـ Siebel واللي مش طالع يبقى عن طريق اللينكات زي Deleting Gameloft and TPAY from app link',
-            arabicAction: 'إلغاء الخدمات المضافة (VAS) يتم أولاً عن طريق نظام Siebel، والخدمات التي لا تظهر على النظام يتم إلغاؤها من خلال روابط التطبيقات المباشرة مثل روابط حذف Gameloft و TPAY.',
-            tags: ['VAS', 'خدمات ترفيهية', 'Siebel', 'Gameloft', 'TPAY', 'إلغاء'],
-            isSpoken: false
-        },
-        {
             id: 'closing-script',
             category: 'scripts',
             categoryLabel: 'السكربتات والمحادثة',
             title: 'Closing Script',
             badge: 'سكربت إنهاء المعاملة',
-            scriptEn: 'أقدر أساعد حضرتك بحاجة تانية؟',
+            scriptEn: 'أقدر أساعد حضرتك بحاجة تانية',
             spokenText: 'أقدر أساعد حضرتك بحاجة تانية؟',
             arabicAction: 'قبل مغادرة العميل للمكتب، الالتزام بالسؤال الإلزامي للتأكد من تلبية كافة رغباته وإنهاء المعاملة بود واحترافية.',
             tags: ['Closing', 'ختام', 'أقدر أساعدك', 'مساعدة'],
@@ -266,7 +267,7 @@
             categoryLabel: 'السكربتات والمحادثة',
             title: 'CSAT Script (استبيان التقييم 400)',
             badge: 'سكربت تقييم رضا العميل',
-            scriptEn: 'حيجي لحضرتك مكالمة من 400 ده تقييم ليا وللفرع لو قدرت أساعد حضرتك تدوس 5 - شرفت',
+            scriptEn: 'حيجي لحضرتك مكالمة من 400 ده تقييم ليا و للفرع لو قدرت أساعد حضرتك تدوس 5 - شرفت',
             spokenText: 'حيجي لحضرتك مكالمة من 400 ده تقييم ليا وللفرع لو قدرت أساعد حضرتك تدوس 5 - شرفت ونورتنا يا فندم.',
             arabicAction: 'التنويه الصريح والواضح للعميل عن مكالمة استبيان الرضا الواردة من رقم 400، ودعوته بلطف لاختيار التقييم الممتاز (رقم 5).',
             tags: ['CSAT', '400', 'تقييم', 'تدوس 5', 'شرفت'],
@@ -285,7 +286,7 @@
         }
     ];
 
-        window.initCapsuleTab = function initCapsuleTab() {
+    window.initCapsuleTab = function initCapsuleTab() {
         console.log("Initializing Capsule Tab with Drop-List & Quick-Jump Features...");
         
         const searchInput = document.getElementById('capsuleSearchInput');
@@ -500,7 +501,7 @@
 
                 <div class="c-card-dropdown-body">
                     <div class="c-card-action">
-                        <p>${item.arabicAction}</p>
+                        <p>${item.arabicAction.replace(/\n/g, '<br>')}</p>
                     </div>
 
                     ${spokenHtml}
