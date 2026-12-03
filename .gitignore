@@ -13,3 +13,7 @@ $RECYCLE.BIN/
 .DS_Store
 *.tmp
 *.log
+
+# Local design/preview scratch files
+design-system/
+stageshow-preview.html

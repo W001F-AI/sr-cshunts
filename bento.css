@@ -126,12 +126,58 @@
     grid-row: span 1;
 }
 
+.bento-nav-grid > div[data-tab="dsl"] {
+    grid-column: span 3;
+}
+
 /* Special Badges */
 .bento-icon-wrapper {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
+    gap: 8px;
     margin-bottom: 12px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.bento-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.ussd-badge {
+    background: rgba(255, 121, 0, 0.16);
+    color: #ff7900;
+    border: 1px solid rgba(255, 121, 0, 0.35);
+}
+
+.bento-sub-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.ussd-category-pills {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.ussd-category-pills .pill-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .badge-update {
@@ -178,13 +224,30 @@
         grid-column: span 2;
         grid-row: span 1;
     }
+
+    .bento-nav-grid > div[data-tab="dsl"] {
+        grid-column: span 2;
+    }
+
+    .ussd-category-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .ussd-category-pills::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 @media (max-width: 480px) {
     .bento-nav-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
-        grid-auto-rows: 130px;
+        grid-auto-rows: minmax(132px, auto);
         margin: 15px 0 30px;
     }
     
@@ -198,6 +261,24 @@
     .bento-medium {
         grid-column: span 1;
         grid-row: span 1;
+    }
+
+    .bento-nav-grid > div[data-tab="dsl"] {
+        grid-column: span 1;
+    }
+
+    .bento-sub-desc {
+        font-size: 0.7rem;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .bento-badge-pill {
+        font-size: 0.6rem;
+        padding: 2px 8px;
     }
 
     /* Asymmetrical Rhythm: Make specific cards take full width to break the pattern */

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'orange-sr-pwa-v25';
+const CACHE_NAME = 'orange-sr-pwa-v27';
 const STATIC_ASSETS = [
     './',
     './index.html',
@@ -18,6 +18,7 @@ const STATIC_ASSETS = [
     './plans.js',
     './docs.js',
     './freemax.js',
+    './ussd.js',
     './assistant.js',
     './calculators.js',
     './tracker.js',

@@ -34,5 +34,8 @@ if __name__ == "__main__":
     
     # Compile FREEmax Data
     build_file("freemax.json", "freemax.js", "ORANGE_FREEMAX_DATA")
+
+    # Compile USSD Data
+    build_file("ussd.json", "ussd.js", "ORANGE_USSD_DATA")
     
     print("All done! You can now test your changes in the browser.")

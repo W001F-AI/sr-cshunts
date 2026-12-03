@@ -543,7 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'home': '#ff7900', 'sr': '#ff7900', 'hunts': '#1e293b', 
                 'emails': '#1e293b', 'premier': '#111111', 'go': '#ea580c', 
                 'freemax': '#6b21a8', 'docs': '#0f172a', 
-                'dsl': '#ff7900', 'capsule': '#10b981'
+                'dsl': '#ff7900', 'capsule': '#10b981', 'ussd': '#ff7900'
             };
             themeMeta.content = colors[targetTab] || '#ff7900';
         }
@@ -558,7 +558,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Hide Dashboard & Welcome Area
         if (homeDashboard) homeDashboard.classList.remove('active');
-        if (welcomeDashboard) welcomeDashboard.style.display = 'none';
+        if (welcomeDashboard) {
+            welcomeDashboard.classList.add('is-hidden');
+            welcomeDashboard.style.setProperty('display', 'none', 'important');
+        }
 
         // Manage Sections
         tabContents.forEach(c => c.classList.remove('active'));
@@ -569,6 +572,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (targetTab === 'capsule' && typeof window.initCapsuleTab === 'function') window.initCapsuleTab();
         if (targetTab === 'hunts') renderHunts(window.ORANGE_HUNTS_DATA || []);
         if (targetTab === 'emails') renderEmails(window.ORANGE_EMAILS_DATA || []);
+        if (targetTab === 'ussd') renderUssd(window.ORANGE_USSD_DATA || []);
         if (targetTab === 'premier') renderPlans(window.ORANGE_PLANS_DATA || []);
         if (targetTab === 'go') renderGoPlans(window.ORANGE_PLANS_DATA || []);
         if (targetTab === 'docs') renderDocs(window.ORANGE_DOCS_DATA || []);
@@ -594,7 +598,10 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Show Dashboard & Welcome Area
         if (homeDashboard) homeDashboard.classList.add('active');
-        if (welcomeDashboard) welcomeDashboard.style.display = 'block';
+        if (welcomeDashboard) {
+            welcomeDashboard.classList.remove('is-hidden');
+            welcomeDashboard.style.removeProperty('display');
+        }
 
         updateBottomTabs('home');
     }
@@ -938,6 +945,191 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
             grid.appendChild(card);
         });
+        window.safeRenderIcons();
+    }
+
+    let activeUssdCategory = 'الكل';
+
+    function encodeDialCode(code) {
+        return String(code || '').replace(/\s+/g, '').replace(/#/g, '%23');
+    }
+
+    function openUssdModal(item) {
+        if (!modal || !modalBody) return;
+        const isPhone = item.type === 'phone';
+        const hasNumber = item.code.includes('NUMBER');
+        const hasAmount = item.code.includes('AMOUNT');
+        const hasPlaceholders = hasNumber || hasAmount;
+
+        const statusBadge = item.status === 'older_guide_test_first'
+            ? `<span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;background:rgba(245,158,11,0.16);color:#f59e0b;border:1px solid rgba(245,158,11,0.35);">⚠️ دليل قديم — اختبره أولاً</span>`
+            : item.status === 'availability_check'
+                ? `<span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;background:rgba(59,130,246,0.16);color:#60a5fa;border:1px solid rgba(59,130,246,0.35);">ℹ️ تأكد من التوافر الحالي</span>`
+                : '';
+
+        const typeBadge = isPhone
+            ? `<span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;background:rgba(16,185,129,0.16);color:#10b981;border:1px solid rgba(16,185,129,0.35);">📞 رقم دعم صوتي</span>`
+            : `<span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;background:rgba(255,121,0,0.16);color:#ff7900;border:1px solid rgba(255,121,0,0.35);">#️⃣ كود USSD</span>`;
+
+        const placeholderInputsHtml = hasPlaceholders ? `
+            <div style="margin: 1rem 0; padding: 1rem; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); display: grid; gap: 0.75rem;">
+                <div style="font-size: 0.85rem; font-weight: 700; color: #ff7900;">أدخل البيانات المطلوبة لتجهيز الكود:</div>
+                ${hasNumber ? `<label style="display:grid;gap:4px;font-size:0.82rem;color:var(--text-muted);">رقم المستلم / التحويل (NUMBER)<input type="tel" id="ussdVarNumber" placeholder="مثال: 012xxxxxxxx" autocomplete="off" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(0,0,0,0.25);color:#fff;font-size:0.95rem;direction:ltr;text-align:left;"></label>` : ''}
+                ${hasAmount ? `<label style="display:grid;gap:4px;font-size:0.82rem;color:var(--text-muted);">المبلغ / الرصيد (AMOUNT)<input type="number" id="ussdVarAmount" placeholder="مثال: 50" min="1" autocomplete="off" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(0,0,0,0.25);color:#fff;font-size:0.95rem;direction:ltr;text-align:left;"></label>` : ''}
+            </div>
+        ` : '';
+
+        modalBody.innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+                <span class="modal-cat">${item.category}</span>
+                ${typeBadge}
+                ${statusBadge}
+            </div>
+            <h2 style="margin-bottom: 14px;">${item.name}</h2>
+            <div id="ussdPreviewCode" dir="ltr" style="font-family: monospace; font-size: 1.45rem; font-weight: 800; color: #ff7900; background: rgba(255,121,0,0.1); border: 1px solid rgba(255,121,0,0.3); padding: 12px 16px; border-radius: 12px; text-align: center; word-break: break-all; margin-bottom: 14px;">
+                ${item.code}
+            </div>
+            <div class="modal-section" style="margin-bottom: 14px;">
+                <h4 style="margin-bottom: 6px;">بيعمل إيه؟</h4>
+                <p style="line-height: 1.7; color: var(--text-main);">${item.notes || `تنفيذ خدمة "${item.name}" ضمن قسم ${item.category}.`}</p>
+            </div>
+            ${placeholderInputsHtml}
+            ${item.source_url ? `<div style="margin-bottom: 14px; font-size: 0.82rem;"><a href="${item.source_url}" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: underline;">المصدر الرسمي / الدليل ↗</a></div>` : ''}
+            <div class="modal-actions" style="display:flex;flex-wrap:wrap;gap:10px;">
+                <a id="ussdDialNowBtn" href="tel:${encodeDialCode(item.code)}" class="btn-primary" style="flex:1;min-width:160px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:12px 16px;border-radius:12px;font-weight:700;">
+                    <i data-lucide="phone-call"></i> ${isPhone ? 'اتصال بالرقم الآن' : 'اتصال بالكود الآن'}
+                </a>
+                <button id="ussdCopyCodeBtn" type="button" class="btn-secondary" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer;">
+                    <i data-lucide="copy"></i> نسخ
+                </button>
+            </div>
+        `;
+
+        const previewEl = document.getElementById('ussdPreviewCode');
+        const dialBtn = document.getElementById('ussdDialNowBtn');
+        const copyBtn = document.getElementById('ussdCopyCodeBtn');
+
+        const buildAssembledCode = () => {
+            let code = item.code;
+            const numVal = document.getElementById('ussdVarNumber')?.value.trim() || '';
+            const amtVal = document.getElementById('ussdVarAmount')?.value.trim() || '';
+            if (hasNumber && numVal) code = code.replace('NUMBER', numVal);
+            if (hasAmount && amtVal) code = code.replace('AMOUNT', amtVal);
+            return code;
+        };
+
+        const syncDialTarget = () => {
+            const assembled = buildAssembledCode();
+            if (previewEl) previewEl.textContent = assembled;
+            if (dialBtn) dialBtn.href = `tel:${encodeDialCode(assembled)}`;
+        };
+
+        ['ussdVarNumber', 'ussdVarAmount'].forEach(id => {
+            document.getElementById(id)?.addEventListener('input', syncDialTarget);
+        });
+
+        dialBtn?.addEventListener('click', (e) => {
+            const assembled = buildAssembledCode();
+            if (assembled.includes('NUMBER') || assembled.includes('AMOUNT')) {
+                e.preventDefault();
+                window.showToast?.('يرجى إدخال البيانات المطلوبة في الخانات أولاً', 'alert-circle');
+                return;
+            }
+            if (window.navigator?.vibrate) window.navigator.vibrate(12);
+        });
+
+        copyBtn?.addEventListener('click', () => {
+            const assembled = buildAssembledCode();
+            window.copyText?.(assembled, 'الكود');
+        });
+
+        modal.classList.add('active');
+        lockBodyScroll();
+        window.safeRenderIcons();
+    }
+
+    function renderUssd(data) {
+        const grid = document.getElementById('ussdGrid');
+        const count = document.getElementById('ussdResultCount');
+        const pillsContainer = document.getElementById('ussdCategoryPills');
+        if (!grid || !count) return;
+
+        const allData = window.ORANGE_USSD_DATA || [];
+        const categories = ['الكل', ...new Set(allData.map(item => item.category).filter(Boolean))];
+
+        if (pillsContainer) {
+            pillsContainer.innerHTML = '';
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `pill-btn${activeUssdCategory === cat ? ' active' : ''}`;
+                btn.textContent = cat;
+                btn.style.cssText = activeUssdCategory === cat
+                    ? 'padding:6px 14px;border-radius:999px;border:1px solid #ff7900;background:#ff7900;color:#fff;font-weight:700;font-size:0.82rem;cursor:pointer;'
+                    : 'padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);color:var(--text-main);font-weight:600;font-size:0.82rem;cursor:pointer;';
+                btn.addEventListener('click', () => {
+                    activeUssdCategory = cat;
+                    const searchVal = document.getElementById('ussdSearchInput')?.value || '';
+                    const term = normalizeInput(searchVal);
+                    const filtered = allData.filter(item => {
+                        const matchCat = cat === 'الكل' || item.category === cat;
+                        const matchTerm = !term || item.name?.toLowerCase().includes(term) || item.code?.toLowerCase().includes(term) || item.notes?.toLowerCase().includes(term) || item.category?.toLowerCase().includes(term);
+                        return matchCat && matchTerm;
+                    });
+                    renderUssd(filtered);
+                });
+                pillsContainer.appendChild(btn);
+            });
+        }
+
+        const safeData = data || [];
+        grid.innerHTML = '';
+        count.textContent = `${safeData.length} كود`;
+
+        safeData.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'hunt-card';
+            card.style.cursor = 'pointer';
+            card.style.animationDelay = `${Math.min(index, 20) * 0.03}s`;
+
+            const warnTag = item.status === 'older_guide_test_first'
+                ? `<span style="font-size:0.7rem;color:#f59e0b;font-weight:700;">⚠️ دليل قديم</span>`
+                : item.status === 'availability_check'
+                    ? `<span style="font-size:0.7rem;color:#60a5fa;font-weight:700;">ℹ️ تحقق من التوافر</span>`
+                    : '';
+
+            card.innerHTML = `
+                <div class="hunt-card-link" style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                    <div class="hunt-info">
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                            <span style="font-size:0.72rem;color:var(--text-muted);background:rgba(255,255,255,0.06);padding:2px 8px;border-radius:999px;">${item.category}</span>
+                            ${warnTag}
+                        </div>
+                        <div class="hunt-name">${item.name}</div>
+                        <div class="hunt-number" dir="ltr" style="text-align:right;font-family:monospace;">${item.code}</div>
+                        ${item.notes ? `<div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;line-height:1.4;">${item.notes}</div>` : ''}
+                    </div>
+                    <div class="call-icon"><i data-lucide="${item.type === 'phone' ? 'phone-call' : 'hash'}"></i></div>
+                </div>
+                <button class="hunt-copy-btn" type="button" title="نسخ الكود">
+                    <i data-lucide="copy"></i>
+                </button>
+            `;
+
+            card.querySelector('.hunt-card-link').addEventListener('click', () => {
+                if (window.navigator?.vibrate) window.navigator.vibrate(10);
+                openUssdModal(item);
+            });
+
+            card.querySelector('.hunt-copy-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.copyText?.(item.code, 'الكود');
+                if (window.navigator?.vibrate) window.navigator.vibrate(8);
+            });
+
+            grid.appendChild(card);
+        });
+
         window.safeRenderIcons();
     }
 
@@ -1539,6 +1731,25 @@ document.addEventListener('DOMContentLoaded', () => {
             renderEmails(filtered);
         }, 250);
         emailSearchInput.addEventListener('input', handleEmailSearch);
+    }
+
+    const ussdSearchInput = document.getElementById('ussdSearchInput');
+    if (ussdSearchInput) {
+        const handleUssdSearch = debounce((e) => {
+            const term = normalizeInput(e.target.value);
+            const data = window.ORANGE_USSD_DATA || [];
+            const filtered = data.filter(item => {
+                const matchCat = activeUssdCategory === 'الكل' || item.category === activeUssdCategory;
+                const matchTerm = !term ||
+                    item.name?.toLowerCase().includes(term) ||
+                    item.code?.toLowerCase().includes(term) ||
+                    item.notes?.toLowerCase().includes(term) ||
+                    item.category?.toLowerCase().includes(term);
+                return matchCat && matchTerm;
+            });
+            renderUssd(filtered);
+        }, 250);
+        ussdSearchInput.addEventListener('input', handleUssdSearch);
     }
 
     const modal = document.getElementById('detailModal');

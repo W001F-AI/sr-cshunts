@@ -297,11 +297,26 @@
             <!-- Capsule Card -->
             <div class="bento-card bento-medium capsule-bento-card" data-tab="capsule">
                 <div class="bento-visual"></div>
-                <div class="bento-badge-pill capsule-badge">جديد 🛡️</div>
-                <i data-lucide="shield-check"></i>
+                <div class="bento-icon-wrapper">
+                    <span class="bento-badge-pill capsule-badge">جديد 🛡️</span>
+                    <i data-lucide="shield-check"></i>
+                </div>
                 <div class="bento-content">
                     <h3>الكبسولة (Capsule)</h3>
                     <p class="bento-sub-desc">الدليل المعتمد للتعليمات والعروض وطلبات الـ SR</p>
+                </div>
+            </div>
+
+            <!-- USSD Codes Card -->
+            <div class="bento-card bento-medium" data-tab="ussd">
+                <div class="bento-visual"></div>
+                <div class="bento-icon-wrapper">
+                    <span class="bento-badge-pill ussd-badge">جديد #️⃣</span>
+                    <i data-lucide="hash"></i>
+                </div>
+                <div class="bento-content">
+                    <h3>أكواد USSD</h3>
+                    <p class="bento-sub-desc">أكواد أورنچ والأرقام المختصرة مع الشرح والاتصال المباشر</p>
                 </div>
             </div>
         </div>
@@ -372,6 +387,27 @@
             </section>
 
             <div class="hunts-grid" id="emailsGrid"></div>
+        </section>
+
+        <section id="ussdSection" class="tab-content">
+            <section class="hero">
+                <h1>أكواد أورنچ، <br><span class="gradient-text">USSD Codes &amp; Short Numbers.</span></h1>
+                <p>اضغط على أي كود لمعرفة وظيفته وتفاصيله، ثم اتصل به مباشرةً بلمسة واحدة.</p>
+
+                <div class="search-container">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="ussdSearchInput" placeholder="ابحث باسم الخدمة أو الكود (مثل #100# أو فري ماكس)..."
+                            autocomplete="off">
+                        <div id="ussdResultCount" class="result-count">0 كود</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="hunts-container">
+                <div id="ussdCategoryPills" class="category-pills ussd-category-pills"></div>
+                <div class="hunts-grid" id="ussdGrid"></div>
+            </div>
         </section>
 
         <section id="docsSection" class="tab-content">
@@ -1799,6 +1835,7 @@
     </button>
 
     <script src="freemax.js" defer></script>
+    <script src="ussd.js" defer></script>
     <script src="assistant.js" defer></script>
     <script src="splash-hero.js?v=25"></script>
     <script src="capsule.js?v=25" defer></script>
